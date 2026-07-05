@@ -1,0 +1,11 @@
+from tkinter import *
+root=Tk()
+root.title("Orange flag")
+c=Canvas(root,bg="white",width=700,height=800,cursor="pencil")
+l=c.create_line(50,400,50,50,width=5,fill="brown")
+l=c.create_line(50,50,350,50,width=5,fill="brown")
+l=c.create_line(50,200,350,200,width=5,fill="brown")
+l=c.create_line(350,50,290,130,width=5,fill="brown")
+l=c.create_line(350,200,290,130,width=5,fill="brown")
+c.pack()
+root.mainloop()
