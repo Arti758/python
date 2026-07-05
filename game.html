@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>HTML Action Game - Space Shooter</title>
+<style>
+body { margin: 0; background: black; overflow: hidden; }
+canvas { display: block; margin: auto; background: #000; }
+</style>
+</head>
+<body>
+<canvas id="gameCanvas" width="480" height="640"></canvas>
+
+<script>
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+let ship = { x: 220, y: 580, width: 40, height: 40, speed: 5 };
+let bullets = [];
+let enemies = [];
+let score = 0;
+
+// Create enemies
+function spawnEnemy() {
+enemies.push({ x: Math.random() * 440, y: -40, width: 40, height: 40, speed: 2 });
+}
+
+// Draw rectangle object
+function drawRect(obj, color) {
+ctx.fillStyle = color;
+ctx.fillRect(obj.x, obj.y, obj.width, obj.height);
+}
+
+// Update game state
+function update() {
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+// Draw ship
+drawRect(ship, "lime");
+
+// Move and draw bullets
+bullets.forEach((b, i) => {
+b.y -= b.speed;
+drawRect(b, "yellow");
+if (b.y < -10) bullets.splice(i, 1);
+});
+
+// Move and draw enemies
+enemies.forEach((e, i) => {
+e.y += e.speed;
+drawRect(e, "red");
+if (e.y > canvas.height) enemies.splice(i, 1);
+
+// Collision detection
+bullets.forEach((b, bi) => {
+if (b.x < e.x + e.width && b.x + b.width > e.x &&
+b.y < e.y + e.height && b.y + b.height > e.y) {
+enemies.splice(i, 1);
+bullets.splice(bi, 1);
+score++;
+}
+});
+});
+
+// Display score
+ctx.fillStyle = "white";
+ctx.font = "20px Arial";
+ctx.fillText("Score: " + score, 10, 20);
+}
+
+// Handle keyboard input
+document.addEventListener("keydown", (e) => {
+if (e.key === "ArrowLeft" && ship.x > 0) ship.x -= ship.speed;
+if (e.key === "ArrowRight" && ship.x < canvas.width - ship.width) ship.x += ship.speed;
+if (e.key === " ") bullets.push({ x: ship.x + ship.width/2 - 5, y: ship.y, width: 10, height: 20, speed: 7 });
+});
+
+// Game loop
+setInterval(update, 20);
+setInterval(spawnEnemy, 1000);
+</script>
+</body>
+</html>
